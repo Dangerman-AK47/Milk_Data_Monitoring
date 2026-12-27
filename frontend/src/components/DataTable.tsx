@@ -34,7 +34,7 @@ interface ColumnDef {
 const COLUMNS: ColumnDef[] = [
   { key: 'SRNO', label: 'SRNO', align: 'right', minWidth: 'min-w-[74px]' },
   { key: 'IDNO', label: 'IDNO', align: 'right', minWidth: 'min-w-[74px]' },
-  { key: 'TIME', label: 'TIME', align: 'center', minWidth: 'min-w-[76px]' },
+  { key: 'receivedAt', label: 'DATE & TIME', align: 'left', minWidth: 'min-w-[155px]' },
   { key: 'SHIFT', label: 'SHIFT', align: 'center', minWidth: 'min-w-[74px]' },
   { key: 'Animal', label: 'Animal', align: 'center', minWidth: 'min-w-[74px]' },
   { key: 'RecordType', label: 'RecordType', align: 'right', minWidth: 'min-w-[98px]' },
@@ -60,6 +60,17 @@ const ANIMAL_TITLE: Record<MilkRecord['Animal'], string> = {
 
 function formatDecimal(val: number): string {
   return Number(val).toFixed(2);
+}
+
+function formatDateAndTime(receivedAt: string, time: string): string {
+  const date = new Date(receivedAt);
+  if (Number.isNaN(date.getTime())) return time;
+  const datePart = date.toLocaleDateString(undefined, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+  return `${datePart}, ${time}`;
 }
 
 export function DataTable({
@@ -200,8 +211,11 @@ export function DataTable({
                     <td className={`${cellPadding} font-mono-tabular whitespace-nowrap text-right text-slate-700 dark:text-slate-300`}>
                       {record.IDNO}
                     </td>
-                    <td className={`${cellPadding} font-mono-tabular whitespace-nowrap text-center text-slate-700 dark:text-slate-300`}>
-                      {record.TIME}
+                    <td
+                      className={`${cellPadding} font-mono-tabular whitespace-nowrap text-left text-slate-700 dark:text-slate-300`}
+                      title={`Device TIME: ${record.TIME} • Received: ${new Date(record.receivedAt).toLocaleString()}`}
+                    >
+                      {formatDateAndTime(record.receivedAt, record.TIME)}
                     </td>
                     <td className={`${cellPadding} whitespace-nowrap text-center`}>
                       {record.SHIFT === 'M' ? (
