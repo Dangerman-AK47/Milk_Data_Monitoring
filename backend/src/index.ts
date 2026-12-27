@@ -28,7 +28,6 @@ async function startServer(): Promise<void> {
       port: config.port,
       nodeEnv: config.nodeEnv,
       dbClient: config.dbClient,
-      requireApiKey: config.auth.requireApiKey,
       serveFrontend: config.serveFrontend,
     });
   });

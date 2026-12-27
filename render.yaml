@@ -20,9 +20,5 @@ services:
         value: milk_monitoring
       - key: MONGODB_URI
         sync: false
-      - key: REQUIRE_API_KEY
-        value: "true"
-      - key: API_KEY
-        generateValue: true
       - key: CORS_ORIGIN
         sync: false

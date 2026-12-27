@@ -34,7 +34,6 @@ API_Based_Project/
 │   │   │   └── migrations/
 │   │   │       └── 001_create_records_table.sql
 │   │   ├── middleware/
-│   │   │   ├── apiKeyAuth.ts        # Timing-safe x-api-key auth
 │   │   │   ├── errorHandler.ts      # Structured JSON error handling
 │   │   │   └── rateLimiter.ts       # Ingestion & dashboard read rate limiters
 │   │   ├── modules/
@@ -73,8 +72,7 @@ This repository includes a ready-to-use [render.yaml](./render.yaml) Blueprint t
 **Option A — Using `render.yaml` Blueprint:**
 1. Push this repository to GitHub.
 2. In the [Render Dashboard](https://dashboard.render.com/), click **New → Blueprint** and select this repository.
-3. When prompted, paste your MongoDB Atlas connection string into `MONGODB_URI`.
-4. Render auto-generates a strong `API_KEY` (you can view/copy it in **Environment** to configure your external devices).
+3. When prompted, paste your MongoDB Atlas connection string into `MONGODB_URI` and your Render URL into `CORS_ORIGIN`.
 
 **Option B — Manual Web Service Setup:**
 - **Runtime:** Node
@@ -94,18 +92,15 @@ This repository includes a ready-to-use [render.yaml](./render.yaml) Blueprint t
   - `DB_CLIENT=mongodb`
   - `MONGODB_URI=<your-atlas-connection-string>`
   - `MONGODB_DB_NAME=milk_monitoring`
-  - `REQUIRE_API_KEY=true`
-  - `API_KEY=<your-strong-random-api-key>`
 
 ### Step 3: Verify Deployment
 
 1. Visit `https://<your-service>.onrender.com/api/v1/health` — confirm `"status": "healthy"` and `"database": { "status": "connected", "provider": "mongodb" }`.
 2. Open `https://<your-service>.onrender.com/` to view the **Milk Data Monitoring System** dashboard.
-3. Send a test record using `curl` with your Render `API_KEY`:
+3. Send a test record using `curl`:
    ```bash
    curl -X POST https://<your-service>.onrender.com/api/v1/records \
      -H "Content-Type: application/json" \
-     -H "x-api-key: YOUR_RENDER_API_KEY" \
      -d '{
        "SRNO": 1001, "IDNO": 205, "TIME": "10:35", "SHIFT": "M",
        "Animal": "C", "RecordType": 1, "FatVal": 4.25, "FEntry": "A",
@@ -138,7 +133,7 @@ Copy `.env.example` to `.env` in the project root:
 cp .env.example .env
 ```
 
-- **For MongoDB Atlas:** Set `DB_CLIENT=mongodb`, `MONGODB_URI=...`, `MONGODB_DB_NAME=milk_monitoring`, and `API_KEY=...`.
+- **For MongoDB Atlas:** Set `DB_CLIENT=mongodb`, `MONGODB_URI=...`, and `MONGODB_DB_NAME=milk_monitoring`.
 - **For PostgreSQL:** Set `DB_CLIENT=postgres`, `PG_HOST`, `PG_PORT`, `PG_DATABASE`, `PG_USER`, `PG_PASSWORD` (or `DATABASE_URL`), then run `npm run migrate`.
 - **For temporary local UI testing without a database:** Run with `USE_IN_MEMORY_DB=true` (`NODE_ENV=development` only).
 
@@ -175,6 +170,5 @@ External milk analyzers, IoT gateways, or desktop collection software should sen
 - **Method:** `POST`
 - **Headers:**
   - `Content-Type: application/json`
-  - `x-api-key: <your-configured-API_KEY>`
 
 See [docs/API.md](./docs/API.md) for the exact 17-field JSON contract, validation constraints, error codes, and Postman/cURL examples.

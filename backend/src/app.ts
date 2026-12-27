@@ -7,7 +7,6 @@ import helmet from 'helmet';
 import type { Db } from 'mongodb';
 import type pg from 'pg';
 import type { AppConfig } from './config/env.js';
-import { createApiKeyMiddleware } from './middleware/apiKeyAuth.js';
 import { createRateLimiters } from './middleware/rateLimiter.js';
 import { errorHandler, HttpError, notFoundHandler } from './middleware/errorHandler.js';
 import { SseManager } from './modules/events/sse.manager.js';
@@ -71,7 +70,7 @@ export function createApp({
         callback(null, {
           origin: true,
           methods: ['GET', 'POST', 'OPTIONS'],
-          allowedHeaders: ['Content-Type', 'x-api-key'],
+          allowedHeaders: ['Content-Type'],
         });
         return;
       }
@@ -85,7 +84,7 @@ export function createApp({
         callback(null, {
           origin: true,
           methods: ['GET', 'POST', 'OPTIONS'],
-          allowedHeaders: ['Content-Type', 'x-api-key'],
+          allowedHeaders: ['Content-Type'],
         });
         return;
       }
@@ -97,7 +96,6 @@ export function createApp({
   app.use(express.json({ limit: '100kb' }));
 
   const { ingestLimiter, readLimiter } = createRateLimiters(config);
-  const apiKeyAuth = createApiKeyMiddleware(config.auth);
 
   let recordsRepository: IRecordsRepository;
   if (config.dbClient === 'memory') {
@@ -128,7 +126,7 @@ export function createApp({
   app.use('/api/v1/health', createHealthRouter(healthController));
   app.use(
     '/api/v1/records',
-    createRecordsRouter(recordsController, { apiKeyAuth, ingestLimiter, readLimiter })
+    createRecordsRouter(recordsController, { ingestLimiter, readLimiter })
   );
   app.get('/api/v1/stations', readLimiter, recordsController.listStations);
   app.use('/api/v1/events', createEventsRouter(sseManager));

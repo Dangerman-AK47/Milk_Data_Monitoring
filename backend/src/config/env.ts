@@ -50,10 +50,6 @@ export interface AppConfig {
     idleTimeoutMillis: number;
     connectionTimeoutMillis: number;
   };
-  auth: {
-    requireApiKey: boolean;
-    apiKeys: string[];
-  };
   rateLimit: {
     windowMs: number;
     ingestMax: number;
@@ -75,13 +71,6 @@ export function loadConfig(): AppConfig {
     corsOrigins.push(process.env.RENDER_EXTERNAL_URL.trim());
   }
 
-  const rawKeys = process.env.API_KEY || process.env.API_KEYS || '';
-  const apiKeys = rawKeys
-    .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean);
-
-  const requireApiKey = parseBoolean(process.env.REQUIRE_API_KEY, true);
   const useInMemoryDb = parseBoolean(process.env.USE_IN_MEMORY_DB, false);
 
   if (useInMemoryDb && isProduction) {
@@ -105,10 +94,6 @@ export function loadConfig(): AppConfig {
 
   if (dbClient === 'mongodb' && !mongoUri) {
     throw new Error('MONGODB_URI must be configured when using MongoDB Atlas (DB_CLIENT=mongodb)');
-  }
-
-  if (requireApiKey && apiKeys.length === 0 && isProduction) {
-    throw new Error('API_KEY must be configured when REQUIRE_API_KEY=true in production');
   }
 
   return {
@@ -137,10 +122,6 @@ export function loadConfig(): AppConfig {
       max: parsePositiveInt(process.env.PG_POOL_MAX, 20),
       idleTimeoutMillis: parsePositiveInt(process.env.PG_IDLE_TIMEOUT_MS, 30000),
       connectionTimeoutMillis: parsePositiveInt(process.env.PG_CONNECTION_TIMEOUT_MS, 5000),
-    },
-    auth: {
-      requireApiKey,
-      apiKeys,
     },
     rateLimit: {
       windowMs: parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 60000),

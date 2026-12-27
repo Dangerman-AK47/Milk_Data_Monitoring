@@ -8,31 +8,24 @@
 
 ---
 
-## Authentication
-
-Incoming data ingestion (`POST /api/v1/records`) is protected by API Key authentication.
-
-### Required Headers (Ingestion)
+## Required Headers (Ingestion)
 
 | Header | Value | Description |
 |---|---|---|
 | `Content-Type` | `application/json` | Required JSON content type |
-| `x-api-key` | `YOUR_API_KEY` | Shared secret configured via `API_KEY` in `.env` |
-
-> **Local Development Toggle:** Setting `REQUIRE_API_KEY=false` in `.env` disables API key verification for local testing only. Always set `REQUIRE_API_KEY=true` in production.
 
 ---
 
 ## Endpoints Summary
 
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| `POST` | `/api/v1/records` | `x-api-key` | Validate and store a new milk collection record |
-| `GET` | `/api/v1/records` | Public / Dashboard | List records with filtering, sorting, pagination, and summary |
-| `GET` | `/api/v1/records/:id` | Public / Dashboard | Retrieve a single record by internal database ID |
-| `GET` | `/api/v1/stations` | Public / Dashboard | List distinct `StationID` values and record counts |
-| `GET` | `/api/v1/health` | Public / Dashboard | Check API and PostgreSQL database connectivity |
-| `GET` | `/api/v1/events` | Public / Dashboard | Server-Sent Events (SSE) stream for live record updates |
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/v1/records` | Validate and store a new milk collection record |
+| `GET` | `/api/v1/records` | List records with filtering, sorting, pagination, and summary |
+| `GET` | `/api/v1/records/:id` | Retrieve a single record by internal database ID |
+| `GET` | `/api/v1/stations` | List distinct `StationID` values and record counts |
+| `GET` | `/api/v1/health` | Check API and database connectivity |
+| `GET` | `/api/v1/events` | Server-Sent Events (SSE) stream for live record updates |
 
 ---
 
@@ -137,23 +130,6 @@ All 17 fields are **required**. Exact field names (including `Protine`) must be 
 }
 ```
 
-### Authentication Error Responses
-
-- **Missing Header (`401 Unauthorized`):**
-```json
-{
-  "success": false,
-  "message": "Missing x-api-key header"
-}
-```
-- **Invalid Key (`403 Forbidden`):**
-```json
-{
-  "success": false,
-  "message": "Invalid API key"
-}
-```
-
 ---
 
 ## 2. List Records — `GET /api/v1/records`
@@ -251,7 +227,6 @@ Server-Sent Events stream. Emits:
 ```bash
 curl -X POST http://localhost:5000/api/v1/records \
   -H "Content-Type: application/json" \
-  -H "x-api-key: YOUR_API_KEY" \
   -d '{
     "SRNO": 1001,
     "IDNO": 205,
@@ -291,5 +266,5 @@ curl http://localhost:5000/api/v1/health
 
 Import the included [postman_collection.json](./postman_collection.json) file directly into Postman:
 1. Open Postman → **Import** → select `docs/postman_collection.json`.
-2. Update the collection variables `baseUrl` (default `http://localhost:5000`) and `apiKey` (matching your `.env` `API_KEY`).
+2. Update the collection variable `baseUrl` (default `http://localhost:5000`).
 3. Run **Create Record**, **List Records**, **Filter by SHIFT & StationID**, **List Stations**, and **Health Check**.

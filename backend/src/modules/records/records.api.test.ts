@@ -179,7 +179,7 @@ class FakePgPool {
   }
 }
 
-function createTestConfig(overrides?: Partial<AppConfig['auth']>): AppConfig {
+function createTestConfig(): AppConfig {
   return {
     nodeEnv: 'test',
     isProduction: false,
@@ -204,11 +204,6 @@ function createTestConfig(overrides?: Partial<AppConfig['auth']>): AppConfig {
       max: 5,
       idleTimeoutMillis: 1000,
       connectionTimeoutMillis: 1000,
-    },
-    auth: {
-      requireApiKey: true,
-      apiKeys: ['test-secret-api-key'],
-      ...overrides,
     },
     rateLimit: {
       windowMs: 60000,
@@ -253,39 +248,10 @@ describe('Milk Data Monitoring API', () => {
     }));
   });
 
-  describe('Authentication & Ingestion (POST /api/v1/records)', () => {
-    it('rejects missing or invalid x-api-key when REQUIRE_API_KEY=true', async () => {
-      const missingRes = await request(app)
-        .post('/api/v1/records')
-        .send(sampleRecord());
-      expect(missingRes.status).toBe(401);
-      expect(missingRes.body.success).toBe(false);
-
-      const wrongRes = await request(app)
-        .post('/api/v1/records')
-        .set('x-api-key', 'wrong-key')
-        .send(sampleRecord());
-      expect(wrongRes.status).toBe(403);
-      expect(wrongRes.body.success).toBe(false);
-    });
-
-    it('allows unauthenticated POST when REQUIRE_API_KEY=false for local development', async () => {
-      const devSetup = createApp({
-        config: createTestConfig({ requireApiKey: false, apiKeys: [] }),
-        pool: pool as unknown as pg.Pool,
-      });
-
-      const res = await request(devSetup.app)
-        .post('/api/v1/records')
-        .send(sampleRecord());
-      expect(res.status).toBe(201);
-      expect(res.body.success).toBe(true);
-    });
-
+  describe('Ingestion (POST /api/v1/records)', () => {
     it('saves a valid record and returns exact contract fields', async () => {
       const res = await request(app)
         .post('/api/v1/records')
-        .set('x-api-key', 'test-secret-api-key')
         .send(sampleRecord());
 
       expect(res.status).toBe(201);
@@ -300,7 +266,6 @@ describe('Milk Data Monitoring API', () => {
     it('returns 400 with field errors for invalid payload without saving', async () => {
       const res = await request(app)
         .post('/api/v1/records')
-        .set('x-api-key', 'test-secret-api-key')
         .send({
           ...sampleRecord(),
           TIME: '25:99',
@@ -319,7 +284,6 @@ describe('Milk Data Monitoring API', () => {
       pool.failNextQuery = true;
       const res = await request(app)
         .post('/api/v1/records')
-        .set('x-api-key', 'test-secret-api-key')
         .send(sampleRecord());
 
       expect(res.status).toBe(500);
@@ -343,7 +307,6 @@ describe('Milk Data Monitoring API', () => {
       for (const rec of seedRecords) {
         await request(app)
           .post('/api/v1/records')
-          .set('x-api-key', 'test-secret-api-key')
           .send(rec);
       }
     });

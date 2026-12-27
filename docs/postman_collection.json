@@ -8,10 +8,6 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:5000"
-    },
-    {
-      "key": "apiKey",
-      "value": "change-this-to-a-strong-random-api-key"
     }
   ],
   "item": [
@@ -35,10 +31,6 @@
           {
             "key": "Content-Type",
             "value": "application/json"
-          },
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
           }
         ],
         "body": {

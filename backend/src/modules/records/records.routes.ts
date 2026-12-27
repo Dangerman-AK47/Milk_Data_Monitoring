@@ -4,7 +4,6 @@ import type { RecordsController } from './records.controller.js';
 export function createRecordsRouter(
   controller: RecordsController,
   middlewares: {
-    apiKeyAuth: RequestHandler;
     ingestLimiter: RequestHandler;
     readLimiter: RequestHandler;
   }
@@ -14,7 +13,6 @@ export function createRecordsRouter(
   router.post(
     '/',
     middlewares.ingestLimiter,
-    middlewares.apiKeyAuth,
     controller.createRecord
   );
 
