@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Milk Data Monitoring System API",
+    "description": "Collection for testing ingestion, querying, filtering, stations, and health endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "apiKey",
+      "value": "change-this-to-a-strong-random-api-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "health"]
+        }
+      }
+    },
+    {
+      "name": "Create Milk Record",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"SRNO\": 1001,\n  \"IDNO\": 205,\n  \"TIME\": \"10:35\",\n  \"SHIFT\": \"M\",\n  \"Animal\": \"C\",\n  \"RecordType\": 1,\n  \"FatVal\": 4.25,\n  \"FEntry\": \"A\",\n  \"SnfVal\": 8.55,\n  \"ClrVal\": 28.50,\n  \"Water\": 0,\n  \"Ltr\": 12.50,\n  \"Rate\": 42.50,\n  \"Rs\": 531.25,\n  \"Protine\": 3.25,\n  \"Lacto\": 4.75,\n  \"StationID\": \"STATION_001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "records"]
+        }
+      }
+    },
+    {
+      "name": "List Records (Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records?page=1&limit=25&sortBy=receivedAt&sortOrder=DESC",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "records"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "25" },
+            { "key": "sortBy", "value": "receivedAt" },
+            { "key": "sortOrder", "value": "DESC" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Records by SHIFT and StationID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records?shift=M&stationId=STATION&page=1&limit=25",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "records"],
+          "query": [
+            { "key": "shift", "value": "M" },
+            { "key": "stationId", "value": "STATION" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "25" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Record by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/records/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "records", "1"]
+        }
+      }
+    },
+    {
+      "name": "List Distinct Stations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/stations",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "stations"]
+        }
+      }
+    }
+  ]
+}

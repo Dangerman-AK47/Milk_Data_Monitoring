@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: milk-data-monitoring
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend install --include=dev && npm --prefix frontend install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DB_CLIENT
+        value: mongodb
+      - key: MONGODB_DB_NAME
+        value: milk_monitoring
+      - key: MONGODB_URI
+        sync: false
+      - key: REQUIRE_API_KEY
+        value: "true"
+      - key: API_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
