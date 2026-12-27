@@ -22,7 +22,9 @@ function buildSampleRecords(): Array<MilkRecordInput & { receivedAt: Date }> {
     const shift = shifts[i % 2];
     const hour = shift === 'M' ? 6 + (i % 5) : 16 + (i % 5);
     const minute = (i * 7) % 60;
-    const time = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    const receivedAt = new Date(baseTime + i * 1000 * 60 * 3);
+    const dateStr = receivedAt.toISOString().slice(0, 10);
+    const time = `${dateStr} ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
     const animal = animals[i % animals.length];
     const recordType = (i % 3) + 1;
     const fatVal = Number((3.4 + (i % 18) * 0.25).toFixed(2));
@@ -36,7 +38,6 @@ function buildSampleRecords(): Array<MilkRecordInput & { receivedAt: Date }> {
     const protine = Number((3.1 + (i % 9) * 0.08).toFixed(2));
     const lacto = Number((4.45 + (i % 8) * 0.07).toFixed(2));
     const stationId = stations[i % stations.length];
-    const receivedAt = new Date(baseTime + i * 1000 * 60 * 3);
 
     list.push({
       SRNO: srno,

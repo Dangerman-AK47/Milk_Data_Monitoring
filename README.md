@@ -102,7 +102,7 @@ This repository includes a ready-to-use [render.yaml](./render.yaml) Blueprint t
    curl -X POST https://<your-service>.onrender.com/api/v1/records \
      -H "Content-Type: application/json" \
      -d '{
-       "SRNO": 1001, "IDNO": 205, "TIME": "10:35", "SHIFT": "M",
+       "SRNO": 1001, "IDNO": 205, "TIME": "2026-12-27 10:35", "SHIFT": "M",
        "Animal": "C", "RecordType": 1, "FatVal": 4.25, "FEntry": "A",
        "SnfVal": 8.55, "ClrVal": 28.50, "Water": 0, "Ltr": 12.50,
        "Rate": 42.50, "Rs": 531.25, "Protine": 3.25, "Lacto": 4.75,

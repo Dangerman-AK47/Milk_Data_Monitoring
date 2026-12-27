@@ -78,8 +78,35 @@ describe('validateRecordPayload', () => {
     }
   });
 
-  it('rejects invalid TIME formats', () => {
-    const invalidTimes = ['24:00', '10:60', '9:30', '10:35:00', 'ab:cd', '12-30', ''];
+  it('accepts valid date+time formats in TIME as well as HH:MM', () => {
+    const validTimes = [
+      '00:00',
+      '23:59',
+      '2026-12-27 10:35',
+      '2026-12-27T10:35',
+      '27-12-2026 10:35',
+      '27/12/2026 10:35',
+    ];
+    for (const TIME of validTimes) {
+      const result = validateRecordPayload({ ...createValidPayload(), TIME });
+      expect(result.valid).toBe(true);
+    }
+  });
+
+  it('rejects invalid TIME formats and invalid calendar dates', () => {
+    const invalidTimes = [
+      '24:00',
+      '10:60',
+      '9:30',
+      '10:35:00',
+      'ab:cd',
+      '12-30',
+      '',
+      '2026-12-27',
+      '2026-02-30 10:35',
+      '2026-13-01 10:35',
+      '2026-12-27 25:00',
+    ];
     for (const TIME of invalidTimes) {
       const result = validateRecordPayload({ ...createValidPayload(), TIME });
       expect(result.valid).toBe(false);

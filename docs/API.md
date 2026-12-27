@@ -41,7 +41,7 @@ All 17 fields are **required**. Exact field names (including `Protine`) must be 
 |---|---|---|---|
 | `SRNO` | Integer | `1` – `9999` | Must be a whole integer |
 | `IDNO` | Integer | `1` – `9999` | Must be a whole integer |
-| `TIME` | String | `HH:MM` (24-hour) | Regex `^([01]\d\|2[0-3]):[0-5]\d$` (e.g., `00:00` to `23:59`) |
+| `TIME` | String | `YYYY-MM-DD HH:MM` (or `DD-MM-YYYY HH:MM` / `HH:MM`) | 24-hour time (`00:00`–`23:59`) with valid calendar date |
 | `SHIFT` | String (1 char) | `M` or `E` | Case-sensitive (`M` = Morning, `E` = Evening) |
 | `Animal` | String (1 char) | `C`, `B`, `M`, or `A` | Case-sensitive |
 | `RecordType` | Integer | `0` – `99` | Must be a whole integer |
@@ -63,7 +63,7 @@ All 17 fields are **required**. Exact field names (including `Protine`) must be 
 {
   "SRNO": 1001,
   "IDNO": 205,
-  "TIME": "10:35",
+  "TIME": "2026-12-27 10:35",
   "SHIFT": "M",
   "Animal": "C",
   "RecordType": 1,
@@ -91,7 +91,7 @@ All 17 fields are **required**. Exact field names (including `Protine`) must be 
     "id": 1,
     "SRNO": 1001,
     "IDNO": 205,
-    "TIME": "10:35",
+    "TIME": "2026-12-27 10:35",
     "SHIFT": "M",
     "Animal": "C",
     "RecordType": 1,
@@ -157,7 +157,7 @@ Retrieves paginated records from PostgreSQL with optional server-side filtering 
       "id": 1,
       "SRNO": 1001,
       "IDNO": 205,
-      "TIME": "10:35",
+      "TIME": "2026-12-27 10:35",
       "SHIFT": "M",
       "Animal": "C",
       "RecordType": 1,
@@ -230,7 +230,7 @@ curl -X POST http://localhost:5000/api/v1/records \
   -d '{
     "SRNO": 1001,
     "IDNO": 205,
-    "TIME": "10:35",
+    "TIME": "2026-12-27 10:35",
     "SHIFT": "M",
     "Animal": "C",
     "RecordType": 1,

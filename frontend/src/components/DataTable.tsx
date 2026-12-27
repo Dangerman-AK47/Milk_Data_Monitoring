@@ -63,6 +63,33 @@ function formatDecimal(val: number): string {
 }
 
 function formatDateAndTime(receivedAt: string, time: string): string {
+  // If TIME already includes a date (e.g. "2026-12-27 10:35" or "27-12-2026 10:35"), format cleanly without duplicating date
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}:\d{2})$/.exec(time.trim());
+  if (isoMatch) {
+    const parsed = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+    if (!Number.isNaN(parsed.getTime())) {
+      const datePart = parsed.toLocaleDateString(undefined, {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+      return `${datePart}, ${isoMatch[4]}`;
+    }
+  }
+
+  const dmyMatch = /^(\d{2})[-/](\d{2})[-/](\d{4})[T ](\d{2}:\d{2})$/.exec(time.trim());
+  if (dmyMatch) {
+    const parsed = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
+    if (!Number.isNaN(parsed.getTime())) {
+      const datePart = parsed.toLocaleDateString(undefined, {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+      return `${datePart}, ${dmyMatch[4]}`;
+    }
+  }
+
   const date = new Date(receivedAt);
   if (Number.isNaN(date.getTime())) return time;
   const datePart = date.toLocaleDateString(undefined, {

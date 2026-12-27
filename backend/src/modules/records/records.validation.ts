@@ -18,9 +18,43 @@ export type ValidationResult<T> =
   | { valid: false; errors: FieldValidationError[] };
 
 const TIME_24H_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+const ISO_DATETIME_REGEX = /^(\d{4})-(\d{2})-(\d{2})[T ]([01]\d|2[0-3]):([0-5]\d)$/;
+const DMY_DATETIME_REGEX = /^(\d{2})[-/](\d{2})[-/](\d{4})[T ]([01]\d|2[0-3]):([0-5]\d)$/;
 const VALID_SHIFTS = new Set<ShiftValue>(['M', 'E']);
 const VALID_ANIMALS = new Set<AnimalValue>(['C', 'B', 'M', 'A']);
 const VALID_FENTRY = new Set<FEntryValue>(['A', 'M']);
+
+function isValidCalendarDate(year: number, month: number, day: number): boolean {
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() === month - 1 &&
+    d.getUTCDate() === day
+  );
+}
+
+function isValidTimeOrDateTime(value: string): boolean {
+  if (TIME_24H_REGEX.test(value)) return true;
+
+  const isoMatch = ISO_DATETIME_REGEX.exec(value);
+  if (isoMatch) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    return isValidCalendarDate(year, month, day);
+  }
+
+  const dmyMatch = DMY_DATETIME_REGEX.exec(value);
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1]);
+    const month = Number(dmyMatch[2]);
+    const year = Number(dmyMatch[3]);
+    return isValidCalendarDate(year, month, day);
+  }
+
+  return false;
+}
 
 const REQUIRED_FIELDS: (keyof MilkRecordInput)[] = [
   'SRNO',
@@ -131,10 +165,13 @@ export function validateRecordPayload(body: unknown): ValidationResult<MilkRecor
   let TIME: string | undefined;
   if (payload.TIME === undefined || payload.TIME === null) {
     errors.push({ field: 'TIME', message: 'TIME is required' });
-  } else if (typeof payload.TIME !== 'string' || !TIME_24H_REGEX.test(payload.TIME)) {
-    errors.push({ field: 'TIME', message: 'TIME must be a valid 24-hour string in HH:MM format (00:00-23:59)' });
+  } else if (typeof payload.TIME !== 'string' || !isValidTimeOrDateTime(payload.TIME.trim())) {
+    errors.push({
+      field: 'TIME',
+      message: 'TIME must be a valid 24-hour HH:MM or YYYY-MM-DD HH:MM (or DD-MM-YYYY HH:MM) string',
+    });
   } else {
-    TIME = payload.TIME;
+    TIME = payload.TIME.trim();
   }
 
   let SHIFT: ShiftValue | undefined;
