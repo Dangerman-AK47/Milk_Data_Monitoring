@@ -64,7 +64,7 @@ export function RecordDetailModal({ record, onClose }: RecordDetailModalProps) {
             <button
               type="button"
               onClick={handleCopyJson}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied' : 'Copy JSON'}</span>
@@ -84,7 +84,7 @@ export function RecordDetailModal({ record, onClose }: RecordDetailModalProps) {
           {entries.map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/60"
+              className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-300 hover:bg-white hover:shadow-xs dark:border-slate-800 dark:bg-slate-800/60 dark:hover:border-teal-700 dark:hover:bg-slate-800"
             >
               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {item.label}

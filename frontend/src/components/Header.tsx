@@ -84,12 +84,12 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm dark:bg-teal-500 dark:text-slate-950">
+        <div className="group flex items-center gap-3 rounded-lg px-1.5 py-1 -mx-1.5 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm transition-all duration-200 group-hover:scale-105 group-hover:bg-teal-500 group-hover:shadow-md dark:bg-teal-500 dark:text-slate-950 dark:group-hover:bg-teal-400">
             <Droplets className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-slate-50">
+            <h1 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-teal-700 sm:text-lg dark:text-slate-50 dark:group-hover:text-teal-300">
               Milk Data Monitoring System
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -102,10 +102,10 @@ export function Header({
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {/* API Status */}
           <div
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs ${
               apiReachable
-                ? 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
-                : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-teal-700 dark:hover:bg-slate-800'
+                : 'border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
             }`}
             title="REST API Connectivity"
           >
@@ -115,19 +115,19 @@ export function Header({
 
           {/* Database Status */}
           <div
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${
+            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs ${
               dbConnected
-                ? 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
+                ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-slate-800'
                 : dbInMemory
-                  ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200'
-                  : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                  ? 'border-amber-200 bg-amber-50 text-amber-800 hover:border-amber-300 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200'
+                  : 'border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
             }`}
             title={
               dbConnected && dbLatency !== undefined
-                ? `PostgreSQL connected (${dbLatency} ms ping)`
+                ? `Database connected (${dbLatency} ms ping)`
                 : dbInMemory
                   ? 'Running in temporary in-memory mode (database skipped)'
-                  : 'PostgreSQL connection unavailable'
+                  : 'Database connection unavailable'
             }
           >
             <Database
@@ -146,7 +146,7 @@ export function Header({
 
           {/* Realtime SSE Stream Status */}
           <div
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${streamBadge.classes}`}
+            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs ${streamBadge.classes}`}
           >
             <span className={`h-1.5 w-1.5 rounded-full ${streamBadge.dot}`} />
             <StreamIcon className="h-3.5 w-3.5" />
@@ -158,7 +158,7 @@ export function Header({
 
           {/* Last Received Timestamp */}
           <div
-            className="hidden xl:inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-xs dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800"
             title="Most recent record received timestamp"
           >
             <Clock className="h-3.5 w-3.5 text-slate-400" />
@@ -176,7 +176,7 @@ export function Header({
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition hover:bg-slate-50 active:scale-[0.99] disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-800 hover:shadow-xs active:translate-y-0 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
             title="Refresh records and health status"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-teal-600 dark:text-teal-400' : ''}`} />
@@ -187,7 +187,7 @@ export function Header({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-slate-50 hover:text-teal-700 hover:shadow-xs active:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-label="Toggle theme"
           >
@@ -198,7 +198,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-slate-50 hover:text-teal-700 hover:shadow-xs active:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
             title="System settings & preferences"
             aria-label="Open settings"
           >

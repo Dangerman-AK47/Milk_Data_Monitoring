@@ -52,9 +52,9 @@ export function SettingsModal({
           </button>
         </div>
 
-        <div className="space-y-5 p-5 text-sm">
+        <div className="space-y-4 p-5 text-sm">
           {/* Theme */}
-          <div className="flex items-center justify-between gap-4">
+          <div className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/50">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">Appearance Theme</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -64,14 +64,14 @@ export function SettingsModal({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-white hover:shadow-2xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500 dark:hover:bg-slate-700"
             >
               {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
             </button>
           </div>
 
           {/* Table Density */}
-          <div className="flex items-center justify-between gap-4">
+          <div className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/50">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">Table Row Density</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -87,7 +87,7 @@ export function SettingsModal({
                   className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition ${
                     density === mode
                       ? 'bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`}
                 >
                   {mode}
@@ -97,7 +97,7 @@ export function SettingsModal({
           </div>
 
           {/* Real-time SSE toggle */}
-          <div className="flex items-center justify-between gap-4">
+          <div className="-mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/50">
             <div>
               <p className="font-medium text-slate-900 dark:text-slate-100">Real-Time Auto Refresh (SSE)</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -109,7 +109,7 @@ export function SettingsModal({
               role="switch"
               aria-checked={realtimeEnabled}
               onClick={() => onToggleRealtime(!realtimeEnabled)}
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-all duration-150 hover:opacity-90 hover:shadow-xs ${
                 realtimeEnabled ? 'bg-teal-600 dark:bg-teal-500' : 'bg-slate-300 dark:bg-slate-700'
               }`}
             >
@@ -122,7 +122,7 @@ export function SettingsModal({
           </div>
 
           {/* System Telemetry */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-800/60">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs transition-all duration-150 hover:border-slate-300 hover:bg-white hover:shadow-2xs dark:border-slate-800 dark:bg-slate-800/60 dark:hover:border-slate-700 dark:hover:bg-slate-800">
             <p className="mb-2 font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Backend Diagnostics
             </p>

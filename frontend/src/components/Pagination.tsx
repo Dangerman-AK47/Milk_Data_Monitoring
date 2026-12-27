@@ -15,7 +15,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
   const end = Math.min(page * limit, totalRecords);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs shadow-2xs transition-shadow duration-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center gap-4">
         <div className="text-slate-600 dark:text-slate-400">
           Showing{' '}
@@ -37,7 +37,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
             id="page-size-select"
             value={limit}
             onChange={(e) => onLimitChange(Number(e.target.value))}
-            className="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono-tabular text-xs font-medium text-slate-800 outline-none focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-1 font-mono-tabular text-xs font-medium text-slate-800 outline-none transition-colors duration-150 hover:border-teal-400 focus:border-teal-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500"
           >
             {PAGE_SIZES.map((size) => (
               <option key={size} value={size}>
@@ -53,7 +53,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
           type="button"
           onClick={() => onPageChange(1)}
           disabled={page <= 1}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 hover:shadow-2xs active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
           aria-label="First page"
           title="First page"
         >
@@ -63,7 +63,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 hover:shadow-2xs active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           <span>Prev</span>
@@ -78,7 +78,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-slate-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 hover:shadow-2xs active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
         >
           <span>Next</span>
           <ChevronRight className="h-3.5 w-3.5" />
@@ -87,7 +87,7 @@ export function Pagination({ pagination, onPageChange, onLimitChange }: Paginati
           type="button"
           onClick={() => onPageChange(totalPages)}
           disabled={page >= totalPages}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50/50 hover:text-teal-700 hover:shadow-2xs active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:bg-slate-700 dark:hover:text-teal-300"
           aria-label="Last page"
           title="Last page"
         >

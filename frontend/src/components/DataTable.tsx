@@ -139,7 +139,7 @@ export function DataTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs transition-shadow duration-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="max-h-[calc(100vh-340px)] min-h-[360px] overflow-auto">
         <table className="w-full border-collapse text-left text-xs sm:text-[13px]">
           <thead className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-800/95">
@@ -157,12 +157,12 @@ export function DataTable({
                   <th
                     key={col.key}
                     scope="col"
-                    className={`${col.minWidth} whitespace-nowrap px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600 select-none dark:text-slate-300`}
+                    className={`${col.minWidth} whitespace-nowrap px-3.5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600 select-none transition-colors duration-150 hover:bg-slate-100/90 dark:text-slate-300 dark:hover:bg-slate-700/70`}
                   >
                     <button
                       type="button"
                       onClick={() => onSort(col.key as SortableField)}
-                      className={`inline-flex w-full items-center gap-1 transition hover:text-teal-700 dark:hover:text-teal-300 ${alignClass}`}
+                      className={`group inline-flex w-full items-center gap-1 transition-colors duration-150 hover:text-teal-700 dark:hover:text-teal-300 ${alignClass}`}
                       title={`Sort by ${col.label}`}
                     >
                       <span>{col.label}</span>
@@ -173,7 +173,7 @@ export function DataTable({
                           <ArrowDown className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
                         )
                       ) : (
-                        <ArrowUpDown className="h-3 w-3 opacity-35" />
+                        <ArrowUpDown className="h-3 w-3 opacity-35 transition-opacity duration-150 group-hover:opacity-90" />
                       )}
                     </button>
                   </th>
@@ -227,7 +227,7 @@ export function DataTable({
                   <tr
                     key={record.id}
                     onClick={() => onSelectRecord(record)}
-                    className={`cursor-pointer transition-colors hover:bg-slate-50/90 dark:hover:bg-slate-800/60 ${
+                    className={`group cursor-pointer transition-colors duration-150 hover:bg-teal-50/60 dark:hover:bg-teal-950/35 ${
                       isHighlighted ? 'animate-row-highlight' : ''
                     }`}
                     title={`Record #${record.id} • Received ${new Date(record.receivedAt).toLocaleString()} (Click to inspect)`}
@@ -247,14 +247,14 @@ export function DataTable({
                     <td className={`${cellPadding} whitespace-nowrap text-center`}>
                       {record.SHIFT === 'M' ? (
                         <span
-                          className="inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300"
+                          className="inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-amber-800 transition-transform duration-150 group-hover:scale-105 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300"
                           title="Morning Shift (M)"
                         >
                           M
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-indigo-800 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300"
+                          className="inline-flex items-center rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-indigo-800 transition-transform duration-150 group-hover:scale-105 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300"
                           title="Evening Shift (E)"
                         >
                           E
@@ -263,7 +263,7 @@ export function DataTable({
                     </td>
                     <td className={`${cellPadding} whitespace-nowrap text-center`}>
                       <span
-                        className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-slate-100 px-1.5 font-mono-tabular text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-slate-100 px-1.5 font-mono-tabular text-[11px] font-semibold text-slate-700 transition-transform duration-150 group-hover:scale-105 dark:bg-slate-800 dark:text-slate-200"
                         title={ANIMAL_TITLE[record.Animal]}
                       >
                         {record.Animal}
@@ -278,7 +278,7 @@ export function DataTable({
                     <td className={`${cellPadding} whitespace-nowrap text-center`}>
                       {record.FEntry === 'A' ? (
                         <span
-                          className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-emerald-700 transition-transform duration-150 group-hover:scale-105 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300"
                           title="Auto Entry (A)"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -286,7 +286,7 @@ export function DataTable({
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono-tabular text-[11px] font-semibold text-slate-700 transition-transform duration-150 group-hover:scale-105 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                           title="Manual Entry (M)"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />

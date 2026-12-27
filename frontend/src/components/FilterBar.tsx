@@ -95,10 +95,10 @@ export function FilterBar({
               setIsOpen((prev) => !prev);
             }}
             aria-expanded={isOpen}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium shadow-2xs transition ${
+            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 ${
               activeCount > 0 || isOpen
-                ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                ? 'border-teal-600 bg-teal-50 text-teal-800 hover:bg-teal-100/80 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200 dark:hover:bg-teal-900/60'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:bg-slate-800'
             }`}
           >
             <Filter className="h-4 w-4" />
@@ -132,7 +132,7 @@ export function FilterBar({
                 <button
                   type="button"
                   onClick={() => setActiveTab((prev) => (prev === 'shift' ? null : 'shift'))}
-                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-all duration-150 hover:-translate-y-0.5 hover:shadow-xs ${
                     activeTab === 'shift'
                       ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200'
                       : filters.shift
@@ -152,7 +152,7 @@ export function FilterBar({
                 <button
                   type="button"
                   onClick={() => setActiveTab((prev) => (prev === 'stationId' ? null : 'stationId'))}
-                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-all duration-150 hover:-translate-y-0.5 hover:shadow-xs ${
                     activeTab === 'stationId'
                       ? 'border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-200'
                       : filters.stationId.trim()
@@ -197,7 +197,7 @@ export function FilterBar({
                         key={option.label}
                         type="button"
                         onClick={() => handleSelectShift(option.value)}
-                        className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs font-medium transition ${
+                        className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs font-medium transition-all duration-150 hover:translate-x-0.5 ${
                           selected
                             ? 'border-teal-600 bg-teal-50 text-teal-900 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-100'
                             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
@@ -235,7 +235,7 @@ export function FilterBar({
                         value={draftStation}
                         onChange={(e) => setDraftStation(e.target.value)}
                         placeholder="Type partial or exact StationID..."
-                        className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-7 text-xs text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-7 text-xs text-slate-900 outline-none transition hover:border-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-600"
                       />
                       {draftStation && (
                         <button
@@ -320,12 +320,12 @@ export function FilterBar({
 
         {/* Active Filter Chips */}
         {filters.shift && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-xs dark:border-amber-800/70 dark:bg-amber-950/50 dark:text-amber-200 dark:hover:border-amber-700">
             <span>SHIFT: {filters.shift === 'M' ? 'Morning (M)' : 'Evening (E)'}</span>
             <button
               type="button"
               onClick={() => onRemoveFilter('shift')}
-              className="rounded-full p-0.5 hover:bg-amber-200/60 dark:hover:bg-amber-800/60"
+              className="rounded-full p-0.5 transition hover:scale-110 hover:bg-amber-200/60 dark:hover:bg-amber-800/60"
               aria-label="Remove SHIFT filter"
             >
               <X className="h-3 w-3" />
@@ -334,14 +334,14 @@ export function FilterBar({
         )}
 
         {filters.stationId.trim() && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-xs dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-200 dark:hover:border-teal-700">
             <span>
               StationID: <span className="font-mono-tabular">{filters.stationId.trim()}</span>
             </span>
             <button
               type="button"
               onClick={() => onRemoveFilter('stationId')}
-              className="rounded-full p-0.5 hover:bg-teal-200/60 dark:hover:bg-teal-800/60"
+              className="rounded-full p-0.5 transition hover:scale-110 hover:bg-teal-200/60 dark:hover:bg-teal-800/60"
               aria-label="Remove StationID filter"
             >
               <X className="h-3 w-3" />
@@ -373,7 +373,7 @@ export function FilterBar({
           </button>
         )}
 
-        <div className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-500 transition-all duration-200 hover:border-slate-300 hover:text-slate-700 hover:shadow-2xs dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200">
           Total matching:{' '}
           <span className="font-mono-tabular font-semibold text-slate-800 dark:text-slate-100">
             {totalMatching.toLocaleString()}
