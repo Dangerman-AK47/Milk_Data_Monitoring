@@ -103,6 +103,76 @@
           "path": ["api", "v1", "stations"]
         }
       }
+    },
+    {
+      "name": "List Farmers (Filtered & Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/farmers?page=1&limit=25",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "farmers"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "25" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Farmer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stationId\": \"STATION_001\",\n  \"farmerCode\": \"1100\",\n  \"farmerName\": \"Ramesh Patel\",\n  \"mobileNumber\": \"9876543210\",\n  \"enable\": \"Yes\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/farmers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "farmers"]
+        }
+      }
+    },
+    {
+      "name": "Bulk Import Farmers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"farmers\": [\n    {\n      \"stationId\": \"STATION_001\",\n      \"farmerCode\": \"101\",\n      \"farmerName\": \"Suresh Kumar\",\n      \"mobileNumber\": \"9876543211\",\n      \"enable\": \"Yes\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/farmers/import",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "farmers", "import"]
+        }
+      }
+    },
+    {
+      "name": "Export Farmers CSV",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/farmers/export",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "farmers", "export"]
+        }
+      }
     }
   ]
 }

@@ -24,6 +24,7 @@ export async function connectMongo(config: AppConfig['mongo']): Promise<MongoCon
 
   // Ensure indexes exist for high-volume queries and unique sequential IDs
   const records = db.collection('records');
+  const farmers = db.collection('farmers');
   await Promise.all([
     records.createIndex({ id: 1 }, { unique: true, name: 'idx_records_id_unique' }),
     records.createIndex({ receivedAt: -1, id: -1 }, { name: 'idx_records_receivedAt_id' }),
@@ -33,6 +34,13 @@ export async function connectMongo(config: AppConfig['mongo']): Promise<MongoCon
       { SHIFT: 1, StationID: 1, receivedAt: -1, id: -1 },
       { name: 'idx_records_shift_station_receivedAt' }
     ),
+    farmers.createIndex({ id: 1 }, { unique: true, name: 'idx_farmers_id_unique' }),
+    farmers.createIndex(
+      { stationId: 1, farmerCode: 1 },
+      { unique: true, name: 'idx_farmers_station_code_unique' }
+    ),
+    farmers.createIndex({ farmerName: 1 }, { name: 'idx_farmers_name' }),
+    farmers.createIndex({ enable: 1 }, { name: 'idx_farmers_enable' }),
   ]);
 
   logger.info('Connected to MongoDB Atlas and verified indexes', {

@@ -19,6 +19,12 @@ import { MongoRecordsRepository } from './modules/records/records.mongo.reposito
 import { RecordsService } from './modules/records/records.service.js';
 import { RecordsController } from './modules/records/records.controller.js';
 import { createRecordsRouter } from './modules/records/records.routes.js';
+import { FarmersRepository, type IFarmersRepository } from './modules/farmers/farmers.repository.js';
+import { InMemoryFarmersRepository } from './modules/farmers/farmers.memory.repository.js';
+import { MongoFarmersRepository } from './modules/farmers/farmers.mongo.repository.js';
+import { FarmersService } from './modules/farmers/farmers.service.js';
+import { FarmersController } from './modules/farmers/farmers.controller.js';
+import { createFarmersRouter } from './modules/farmers/farmers.routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -69,7 +75,7 @@ export function createApp({
       if (!origin) {
         callback(null, {
           origin: true,
-          methods: ['GET', 'POST', 'OPTIONS'],
+          methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
           allowedHeaders: ['Content-Type'],
         });
         return;
@@ -83,7 +89,7 @@ export function createApp({
       if (isAllowed) {
         callback(null, {
           origin: true,
-          methods: ['GET', 'POST', 'OPTIONS'],
+          methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
           allowedHeaders: ['Content-Type'],
         });
         return;
@@ -93,27 +99,34 @@ export function createApp({
     })
   );
 
+  app.use('/api/v1/farmers/import', express.json({ limit: '2mb' }));
   app.use(express.json({ limit: '100kb' }));
 
   const { ingestLimiter, readLimiter } = createRateLimiters(config);
 
   let recordsRepository: IRecordsRepository;
+  let farmersRepository: IFarmersRepository;
   if (config.dbClient === 'memory') {
     recordsRepository = new InMemoryRecordsRepository();
+    farmersRepository = new InMemoryFarmersRepository(recordsRepository);
   } else if (config.dbClient === 'mongodb') {
     if (!mongoDb) {
       throw new Error('MongoDB instance is required when dbClient is mongodb');
     }
     recordsRepository = new MongoRecordsRepository(mongoDb);
+    farmersRepository = new MongoFarmersRepository(mongoDb);
   } else {
     if (!pool) {
       throw new Error('PostgreSQL pool is required when dbClient is postgres');
     }
     recordsRepository = new RecordsRepository(pool);
+    farmersRepository = new FarmersRepository(pool);
   }
 
   const recordsService = new RecordsService(recordsRepository, sseManager);
   const recordsController = new RecordsController(recordsService);
+  const farmersService = new FarmersService(farmersRepository);
+  const farmersController = new FarmersController(farmersService);
   const healthController = new HealthController(
     {
       client: config.dbClient,
@@ -127,6 +140,10 @@ export function createApp({
   app.use(
     '/api/v1/records',
     createRecordsRouter(recordsController, { ingestLimiter, readLimiter })
+  );
+  app.use(
+    '/api/v1/farmers',
+    createFarmersRouter(farmersController, { readLimiter, writeLimiter: ingestLimiter })
   );
   app.get('/api/v1/stations', readLimiter, recordsController.listStations);
   app.use('/api/v1/events', createEventsRouter(sseManager));

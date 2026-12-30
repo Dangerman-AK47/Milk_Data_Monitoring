@@ -3,17 +3,23 @@ import {
   Clock,
   Database,
   Droplets,
+  LayoutDashboard,
   Moon,
   RefreshCw,
   Settings,
   Sun,
+  Users,
   Wifi,
   WifiOff,
 } from 'lucide-react';
 import type { HealthResponse, RealtimeStatus } from '../types/record';
 import type { Theme } from '../hooks/useTheme';
 
+export type AppPage = 'dashboard' | 'farmers';
+
 interface HeaderProps {
+  currentPage: AppPage;
+  onNavigate: (page: AppPage) => void;
   apiReachable: boolean;
   health: HealthResponse | null;
   realtimeStatus: RealtimeStatus;
@@ -39,6 +45,8 @@ function formatLastReceived(iso: string | null): string {
 }
 
 export function Header({
+  currentPage,
+  onNavigate,
   apiReachable,
   health,
   realtimeStatus,
@@ -83,17 +91,19 @@ export function Header({
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        {/* Brand */}
-        <div className="group flex items-center gap-3 rounded-lg px-1.5 py-1 -mx-1.5 transition-colors duration-200 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm transition-all duration-200 group-hover:scale-105 group-hover:bg-teal-500 group-hover:shadow-md dark:bg-teal-500 dark:text-slate-950 dark:group-hover:bg-teal-400">
+        {/* Page Title & Brand (Mobile/Desktop) */}
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white shadow-sm lg:hidden dark:bg-teal-500 dark:text-slate-950">
             <Droplets className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-base font-semibold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-teal-700 sm:text-lg dark:text-slate-50 dark:group-hover:text-teal-300">
-              Milk Data Monitoring System
+            <h1 className="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-slate-50">
+              {currentPage === 'farmers' ? 'Farmer Master' : 'Milk Data Monitoring System'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Real-time Collection Station Telemetry &amp; Quality Ledger
+              {currentPage === 'farmers'
+                ? 'Manage station-wise farmer codes, names, and enable status'
+                : 'Real-time Collection Station Telemetry & Quality Ledger'}
             </p>
           </div>
         </div>
@@ -206,6 +216,37 @@ export function Header({
           </button>
         </div>
       </div>
+
+      {/* Tablet / Mobile direct 1-click tab switcher */}
+      <nav
+        aria-label="Mobile navigation"
+        className="grid grid-cols-2 gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2 lg:hidden dark:border-slate-800 dark:bg-slate-900/80"
+      >
+        <button
+          type="button"
+          onClick={() => onNavigate('dashboard')}
+          className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-150 ${
+            currentPage === 'dashboard'
+              ? 'bg-teal-600 text-white shadow-xs dark:bg-teal-500 dark:text-slate-950'
+              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+          }`}
+        >
+          <LayoutDashboard className="h-4 w-4" />
+          <span>Dashboard</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('farmers')}
+          className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-150 ${
+            currentPage === 'farmers'
+              ? 'bg-teal-600 text-white shadow-xs dark:bg-teal-500 dark:text-slate-950'
+              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+          }`}
+        >
+          <Users className="h-4 w-4" />
+          <span>Farmer Master</span>
+        </button>
+      </nav>
     </header>
   );
 }

@@ -32,12 +32,15 @@ API_Based_Project/
 │   │   │   ├── migrate.ts           # PostgreSQL SQL migration runner
 │   │   │   ├── seed.ts              # Development-only sample data seeder (MongoDB & PostgreSQL)
 │   │   │   └── migrations/
-│   │   │       └── 001_create_records_table.sql
+│   │   │       ├── 001_create_records_table.sql
+│   │   │       ├── 002_widen_time_column.sql
+│   │   │       └── 003_create_farmers_table.sql
 │   │   ├── middleware/
 │   │   │   ├── errorHandler.ts      # Structured JSON error handling
 │   │   │   └── rateLimiter.ts       # Ingestion & dashboard read rate limiters
 │   │   ├── modules/
 │   │   │   ├── events/              # SSE real-time stream manager & routes
+│   │   │   ├── farmers/             # Farmer Master CRUD, bulk import & CSV export
 │   │   │   ├── health/              # API & DB health check endpoint
 │   │   │   └── records/             # Types, validation, Mongo/PG/memory repositories, service, tests
 │   │   └── utils/logger.ts          # Structured logger with secret redaction

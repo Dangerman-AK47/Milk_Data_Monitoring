@@ -24,6 +24,12 @@
 | `GET` | `/api/v1/records` | List records with filtering, sorting, pagination, and summary |
 | `GET` | `/api/v1/records/:id` | Retrieve a single record by internal database ID |
 | `GET` | `/api/v1/stations` | List distinct `StationID` values and record counts |
+| `GET` | `/api/v1/farmers` | List farmers with `stationId`, `search`, `enable`, sorting, and pagination |
+| `POST` | `/api/v1/farmers` | Create a new farmer record |
+| `PUT` | `/api/v1/farmers/:id` | Update an existing farmer record |
+| `DELETE` | `/api/v1/farmers/:id` | Delete a farmer record |
+| `POST` | `/api/v1/farmers/import` | Bulk import/upsert farmer records (up to 5,000 rows) |
+| `GET` | `/api/v1/farmers/export` | Export matching farmer records as CSV |
 | `GET` | `/api/v1/health` | Check API and database connectivity |
 | `GET` | `/api/v1/events` | Server-Sent Events (SSE) stream for live record updates |
 
@@ -217,6 +223,73 @@ Server-Sent Events stream. Emits:
 - `event: connected` upon initial handshake
 - `event: record:created` with the full JSON record whenever `POST /api/v1/records` stores a record
 - `: heartbeat <timestamp>` comments every 25 seconds to keep proxy connections alive
+
+---
+
+## 7. Farmer Master Endpoints — `/api/v1/farmers`
+
+### Field Contract & Validation Rules
+
+| Field | JSON Type | Allowed Values / Range | Validation Notes |
+|---|---|---|---|
+| `stationId` | String | `1` – `40` characters | Required, non-blank |
+| `farmerCode` | String | `1` – `20` characters | Required, unique per `stationId` |
+| `farmerName` | String | `1` – `100` characters | Required, non-blank |
+| `mobileNumber` | String | `7` – `20` phone chars or `""` | Optional; accepts digits, `+`, `-`, spaces, parentheses |
+| `enable` | String | `"Yes"` or `"No"` | Defaults to `"Yes"` if omitted |
+
+### List Farmers — `GET /api/v1/farmers`
+
+Supports server-side filtering, searching, sorting, and pagination:
+- `stationId`: Exact Station ID filter
+- `search`: Case-insensitive partial match on `farmerName` or `farmerCode`
+- `enable`: `"Yes"` or `"No"`
+- `page` (default `1`), `limit` (default `25`, max `200`)
+- `sortBy`: `id`, `stationId`, `farmerCode`, `farmerName`, `mobileNumber`, `enable`, `updatedAt`
+- `sortOrder`: `ASC` or `DESC`
+
+### Create Farmer — `POST /api/v1/farmers`
+
+Example Request:
+
+```json
+{
+  "stationId": "STATION_001",
+  "farmerCode": "1100",
+  "farmerName": "Ramesh Patel",
+  "mobileNumber": "9876543210",
+  "enable": "Yes"
+}
+```
+
+Returns `201 Created` on success, `400 Bad Request` on validation failure, or `409 Conflict` if `farmerCode` already exists for that `stationId`.
+
+### Update & Delete Farmer
+
+- `PUT /api/v1/farmers/:id` — Updates a farmer record (same JSON body as `POST`). Returns `404` if not found or `409` on duplicate `(stationId, farmerCode)`.
+- `DELETE /api/v1/farmers/:id` — Deletes a farmer record by `id`. Returns `404` if not found.
+
+### Bulk Import Farmers — `POST /api/v1/farmers/import`
+
+Accepts up to `5000` farmer objects in `{ "farmers": [ ... ] }`, validates every row, and upserts by `(stationId, farmerCode)`:
+
+```json
+{
+  "farmers": [
+    {
+      "stationId": "STATION_001",
+      "farmerCode": "101",
+      "farmerName": "Suresh Kumar",
+      "mobileNumber": "9876543211",
+      "enable": "Yes"
+    }
+  ]
+}
+```
+
+### Export Farmers CSV — `GET /api/v1/farmers/export`
+
+Accepts the same `stationId`, `search`, `enable`, `sortBy`, and `sortOrder` query parameters and responds with `Content-Type: text/csv; charset=utf-8` (`farmers_export.csv`).
 
 ---
 
