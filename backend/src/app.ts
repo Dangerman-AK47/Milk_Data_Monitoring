@@ -99,6 +99,7 @@ export function createApp({
     })
   );
 
+  app.use('/api/v1/farmers/import', express.text({ type: ['text/csv', 'text/plain'], limit: '2mb' }));
   app.use('/api/v1/farmers/import', express.json({ limit: '2mb' }));
   app.use(express.json({ limit: '100kb' }));
 

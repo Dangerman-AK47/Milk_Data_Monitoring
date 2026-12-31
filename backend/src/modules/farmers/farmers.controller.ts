@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { HttpError } from '../../middleware/errorHandler.js';
 import { DuplicateFarmerError } from './farmers.memory.repository.js';
+import { parseUploadedFarmerFile } from './farmers.importParser.js';
 import type { FarmersService } from './farmers.service.js';
 import {
   validateFarmerPayload,
@@ -146,7 +147,23 @@ export class FarmersController {
 
   importFarmers = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const validation = validateFarmersImportPayload(req.body);
+      let rawPayload: unknown = req.body;
+      const uploadedFiles = req.files as Express.Multer.File[] | undefined;
+
+      if (Array.isArray(uploadedFiles) && uploadedFiles.length > 0) {
+        const file = uploadedFiles[0];
+        const parsedRows = parseUploadedFarmerFile(file.buffer, file.originalname, file.mimetype);
+        rawPayload = { farmers: parsedRows };
+      } else if (typeof req.body === 'string') {
+        const parsedRows = parseUploadedFarmerFile(
+          Buffer.from(req.body, 'utf8'),
+          '',
+          req.header('content-type') || ''
+        );
+        rawPayload = { farmers: parsedRows };
+      }
+
+      const validation = validateFarmersImportPayload(rawPayload);
       if (!validation.valid) {
         res.status(400).json({
           success: false,

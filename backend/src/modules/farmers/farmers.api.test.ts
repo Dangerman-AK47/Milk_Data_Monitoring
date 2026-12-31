@@ -164,4 +164,61 @@ describe('Farmer Master API (/api/v1/farmers)', () => {
     expect(exportRes.text).toContain('STATION_001,102,Mahesh Yadav,9876543212,No');
     expect(exportRes.text).not.toContain('Anita Devi');
   });
+
+  it('supports direct CSV and JSON file uploads via multipart/form-data and raw text/csv on POST /api/v1/farmers/import', async () => {
+    const csvBuffer = Buffer.from(
+      [
+        'Station ID,Farmer Code,Farmer Name,Mobile Number,Enable',
+        'STATION_005,501,Karan Joshi,9876500001,Yes',
+        'STATION_005,502,Meena Kumari,9876500002,No',
+      ].join('\n'),
+      'utf8'
+    );
+
+    const multipartCsvRes = await request(app)
+      .post('/api/v1/farmers/import')
+      .attach('file', csvBuffer, 'farmers.csv');
+
+    expect(multipartCsvRes.status).toBe(200);
+    expect(multipartCsvRes.body.data).toEqual({
+      importedCount: 2,
+      createdCount: 2,
+      updatedCount: 0,
+    });
+
+    const jsonBuffer = Buffer.from(
+      JSON.stringify([
+        {
+          stationId: 'STATION_005',
+          farmerCode: '501',
+          farmerName: 'Karan Joshi Updated',
+          mobileNumber: '9876500009',
+          enable: 'No',
+        },
+      ]),
+      'utf8'
+    );
+
+    const multipartJsonRes = await request(app)
+      .post('/api/v1/farmers/import')
+      .attach('file', jsonBuffer, 'farmers.json');
+
+    expect(multipartJsonRes.status).toBe(200);
+    expect(multipartJsonRes.body.data).toEqual({
+      importedCount: 1,
+      createdCount: 0,
+      updatedCount: 1,
+    });
+
+    const rawCsvRes = await request(app)
+      .post('/api/v1/farmers/import')
+      .set('Content-Type', 'text/csv')
+      .send('Station ID,Farmer Code,Farmer Name,Mobile Number,Enable\nSTATION_005,503,Vikram Singh,9876500003,Yes');
+
+    expect(rawCsvRes.status).toBe(200);
+    expect(rawCsvRes.body.data.createdCount).toBe(1);
+
+    const listRes = await request(app).get('/api/v1/farmers?stationId=STATION_005');
+    expect(listRes.body.data).toHaveLength(3);
+  });
 });

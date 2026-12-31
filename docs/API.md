@@ -271,7 +271,11 @@ Returns `201 Created` on success, `400 Bad Request` on validation failure, or `4
 
 ### Bulk Import Farmers — `POST /api/v1/farmers/import`
 
-Accepts up to `5000` farmer objects in `{ "farmers": [ ... ] }`, validates every row, and upserts by `(stationId, farmerCode)`:
+Supports **three** request formats (up to `5000` farmer records per request, max `2 MB`, upserted by `(stationId, farmerCode)`):
+
+1. **Direct File Upload (`multipart/form-data`):** Upload a `.csv` or `.json` file in any file field (e.g., `file`).
+2. **Raw CSV (`Content-Type: text/csv`):** Send CSV text with header `Station ID,Farmer Code,Farmer Name,Mobile Number,Enable`.
+3. **JSON (`Content-Type: application/json`):**
 
 ```json
 {
