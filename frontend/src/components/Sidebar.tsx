@@ -1,11 +1,9 @@
-import { ChevronLeft, ChevronRight, Droplets, LayoutDashboard, Users } from 'lucide-react';
+import { Droplets, LayoutDashboard, Users } from 'lucide-react';
 import type { AppPage } from './Header';
 
 interface SidebarProps {
   currentPage: AppPage;
-  collapsed: boolean;
   onNavigate: (page: AppPage) => void;
-  onToggleCollapse: () => void;
 }
 
 const NAV_ITEMS: Array<{
@@ -28,103 +26,42 @@ const NAV_ITEMS: Array<{
   },
 ];
 
-export function Sidebar({
-  currentPage,
-  collapsed,
-  onNavigate,
-  onToggleCollapse,
-}: SidebarProps) {
+export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
   return (
     <aside
       aria-label="Primary sidebar navigation"
-      className={`hidden lg:flex shrink-0 flex-col border-r border-slate-800 bg-slate-900 text-slate-100 transition-all duration-200 ${
-        collapsed ? 'w-[72px]' : 'w-60'
-      }`}
+      className="hidden lg:flex w-60 shrink-0 flex-col border-r border-slate-800 bg-slate-900 text-slate-100"
     >
-      {/* Top Brand & Collapse Toggle */}
-      {collapsed ? (
-        <div className="flex flex-col items-center gap-2.5 border-b border-slate-800 px-2 py-3.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('dashboard')}
-            className="group flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500 text-slate-950 shadow-sm transition-transform duration-200 hover:scale-105"
-            title="Milk Data Monitoring System"
-          >
+      {/* Top Brand */}
+      <div className="flex h-16 items-center border-b border-slate-800 px-4">
+        <button
+          type="button"
+          onClick={() => onNavigate('dashboard')}
+          className="group flex items-center gap-2.5 overflow-hidden text-left transition-opacity hover:opacity-95"
+          title="Milk Data Monitoring System"
+        >
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-500 text-slate-950 shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Droplets className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            className="flex h-7 w-10 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 transition-all duration-150 hover:border-teal-500/60 hover:bg-slate-800 hover:text-white"
-            title="Expand sidebar"
-            aria-label="Expand sidebar"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-      ) : (
-        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-3.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('dashboard')}
-            className="group flex items-center gap-2.5 overflow-hidden text-left transition-opacity hover:opacity-95"
-            title="Milk Data Monitoring System"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-500 text-slate-950 shadow-sm transition-transform duration-200 group-hover:scale-105">
-              <Droplets className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-tight text-white">
-                Milk Portal
-              </p>
-              <p className="truncate text-[11px] text-slate-400">
-                Monitoring &amp; Master
-              </p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            className="rounded-lg p-1.5 text-slate-400 transition-all duration-150 hover:bg-slate-800 hover:text-white"
-            title="Collapse sidebar"
-            aria-label="Collapse sidebar"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold tracking-tight text-white">
+              Milk Portal
+            </p>
+            <p className="truncate text-[11px] text-slate-400">
+              Monitoring &amp; Master
+            </p>
+          </div>
+        </button>
+      </div>
 
       {/* Navigation Links */}
-      <div className={`flex-1 ${collapsed ? 'flex flex-col items-center gap-2.5 px-2 py-4' : 'space-y-1.5 p-3'}`}>
-        {!collapsed && (
-          <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-            Menu
-          </p>
-        )}
+      <div className="flex-1 space-y-1.5 p-3">
+        <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+          Menu
+        </p>
 
         {NAV_ITEMS.map(({ id, label, description, Icon }) => {
           const isActive = currentPage === id;
-
-          if (collapsed) {
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onNavigate(id)}
-                title={label}
-                aria-label={label}
-                className={`group flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-150 ${
-                  isActive
-                    ? 'bg-teal-500 text-slate-950 shadow-sm ring-2 ring-teal-400/35'
-                    : 'bg-slate-800/70 text-slate-300 hover:scale-105 hover:bg-slate-800 hover:text-white'
-                }`}
-              >
-                <Icon className="h-5 w-5" />
-              </button>
-            );
-          }
 
           return (
             <button
@@ -165,14 +102,12 @@ export function Sidebar({
       </div>
 
       {/* Bottom quick hint */}
-      {!collapsed && (
-        <div className="border-t border-slate-800 p-3">
-          <div className="rounded-lg bg-slate-800/60 px-3 py-2 text-[11px] text-slate-400 transition-colors hover:bg-slate-800">
-            Click <span className="font-semibold text-slate-200">Dashboard</span> or{' '}
-            <span className="font-semibold text-slate-200">Farmer Master</span> to switch views anytime.
-          </div>
+      <div className="border-t border-slate-800 p-3">
+        <div className="rounded-lg bg-slate-800/60 px-3 py-2 text-[11px] text-slate-400 transition-colors hover:bg-slate-800">
+          Click <span className="font-semibold text-slate-200">Dashboard</span> or{' '}
+          <span className="font-semibold text-slate-200">Farmer Master</span> to switch views anytime.
         </div>
-      )}
+      </div>
     </aside>
   );
 }

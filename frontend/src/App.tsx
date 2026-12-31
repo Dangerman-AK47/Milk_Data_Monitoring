@@ -22,7 +22,6 @@ export function App() {
   const dashboard = useRecordsDashboard();
 
   const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromLocation);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [density, setDensity] = useState<TableDensity>('comfortable');
   const [selectedRecord, setSelectedRecord] = useState<MilkRecord | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -49,9 +48,7 @@ export function App() {
     <div className="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Sidebar
         currentPage={currentPage}
-        collapsed={sidebarCollapsed}
         onNavigate={handleNavigate}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
